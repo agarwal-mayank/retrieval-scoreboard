@@ -6,7 +6,7 @@ Four retrieval methods compete to find the right IT help article. One scoreboard
 > - **What:** a reproducible benchmark of RAG search: vector, keyword (BM25), hybrid, and LLM reranking, scored with hit@k, MRR, Recall@5 and nDCG@10 on two synthetic exams and the public WixQA benchmark (6,221 real help-centre articles, 400 real questions).
 > - **Winner:** reranking the shortlist with Claude Haiku, on every exam. On WixQA it lifts the right-answer-first rate from 31% to 57% (hit@5 up to 80%), for about $0.62–0.66 per 1,000 queries and ~1.5 s.
 > - **Surprise:** hybrid search lost to vector search on the clean synthetic data but won on real data. The best method depends on the data, so measure on data like yours.
-> - **Answers:** cited answers were 96–99% faithful to their sources, and all 10 unanswerable questions got "I don't know".
+> - **Answers:** cited answers were 96–99% faithful to their sources, and all 10 unanswerable questions got "I don't know". A full answer with Haiku (retrieve, rerank, answer, judge) costs about $1.50 per 1,000 queries ($0.66 rerank + $0.81 answer and judge).
 > - **Observability:** per-step tracing found a 2-second delay on every local model call (a Windows `localhost` quirk), fixed in one line.
 > - Write-up: [docs/write-up.md](docs/write-up.md)
 
