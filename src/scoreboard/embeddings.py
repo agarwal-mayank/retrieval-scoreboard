@@ -19,7 +19,9 @@ class OllamaEmbedder:
     document_prefix = "search_document: "
     query_prefix = "search_query: "
 
-    def __init__(self, model="nomic-embed-text", host="http://localhost:11434", batch_size=32):
+    # 127.0.0.1, not "localhost": on Windows, "localhost" tries IPv6 first and
+    # adds ~2 seconds to every request (found by the Level 6 latency trace).
+    def __init__(self, model="nomic-embed-text", host="http://127.0.0.1:11434", batch_size=32):
         self.model = model
         self.host = host
         self.batch_size = batch_size

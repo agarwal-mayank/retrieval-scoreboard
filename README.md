@@ -230,8 +230,8 @@ Every unanswerable question got "I don't know", and no answer cited an article o
 - [x] **Level 2: Meaning search.** Vector search with local embeddings (nomic-embed-text via Ollama), cosine similarity, hit@1 and MRR
 - [x] **Level 3: Keyword search.** BM25 with our own tokenizer, a question-by-question head-to-head, and a harder exam v2 to re-test both methods
 - [x] **Level 4: Boss fight.** Hybrid search (equal and weighted RRF) and reranking with a local LLM
-- [ ] **Level 5: Answer and cite.** Generate an answer from the retrieved articles, cite the sources, and score whether each answer is supported by what was retrieved (faithfulness)
-- [ ] **Level 6: X-ray vision.** Observability with tracing, latency and cost
+- [x] **Level 5: Answer and cite.** Cited answers with Claude Haiku, a citation check, a claim-level faithfulness judge, and an abstention test
+- [x] **Level 6: X-ray vision.** Tracing, p50/p95 latency per step and cost per 1,000 queries; the trace found a 2-second delay on every local call. [docs/latency-cost.md](docs/latency-cost.md)
 - [ ] **Level 7: Ship it.** Polish, write-up and final results
 
 ## Licence
