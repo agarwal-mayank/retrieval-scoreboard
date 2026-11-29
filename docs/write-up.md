@@ -41,7 +41,7 @@ The most surprising thing for me was the 2-second localhost bug. I did not know 
 
 ## Why it matters for platform teams
 
-> ✍️ **[MAYANK TO WRITE: 4–6 sentences, in your own voice]**
+It is paramount for platform and enterprise teams to measure everything before putting it into production, because blindly using AI will not give you insights. AI implementation needs to be supported by hard data. Evals give you the accuracy of the results, and observability lets you diagnose any leaks in your pipeline. The bare minimum you should know before a RAG implementation is the average accuracy of the returned results, which strategy works best for your particular data set and queries, and which model works best. You may not need Opus when Haiku can do your bidding. When I did the citations exercise, I realised the value of answering "I don't know" instead of giving a bad answer or an unsupported claim.
 
 ---
 
