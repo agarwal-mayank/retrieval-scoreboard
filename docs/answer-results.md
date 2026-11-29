@@ -25,7 +25,8 @@ Retrieval reuses the best saved rankings: vector search + Haiku rerank for v1 an
 
 ## Caveats
 
-- **Haiku judging Haiku** may be lenient. A human spot-check (Mayank) of a sample of answers is the calibration step; results to be added.
+- **Haiku judging Haiku** may be lenient. Human spot-check: Mayank reviewed 3 WixQA answers (DNS records after a migration, resending an email campaign, unpublishing a site) and found all three reasonable, matching the judge (fully supported, fully supported, and mostly supported with 1 of 8 claims flagged). The human and the judge agreed on 3 of 3, but this is a plausibility check by someone who isn't a Wix expert, not ground truth, and n = 3 is a small sample.
+- The judge's claim-by-claim replies weren't saved, only the counts, so the flagged claim in the unpublishing answer can't be identified afterwards (its cited articles mention every step it describes). Saving the judge's full reply is a fix for the next run.
 - "Cited a correct article" uses the dataset's answer key. A cited article that isn't in the key can still be a valid source (e.g. a duplicate article), so this is a strict measure.
 - One run per set; the WixQA sample is 100 of the 400 questions (seed 2026).
 
