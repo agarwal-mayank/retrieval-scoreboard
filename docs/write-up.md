@@ -37,7 +37,11 @@ Retrieval-augmented generation (RAG) answers questions from a library of documen
 
 ## What I learned
 
-> ✍️ **[MAYANK TO WRITE: 4–6 sentences, in your own voice]**
+The most surprising thing for me was the 2-second localhost bug. I did not know something like this existed, and 2 seconds per query is a huge chunk of time. On the synthetic data set, hybrid losing was also a little surprising, as I had always heard that hybrid is usually the best strategy.
+
+Writing my own code helped me understand the nitty-gritty in a way that would not have been possible if I had let Claude do all the work. Now I understand how each component works and how they fit together.
+
+If you're starting out with your first eval, take it slow. Use one strategy at a time and slowly build on top of the previous ones. In a production environment, use a combination of strategies. No single method is the winner; it all depends on your use case.
 
 ## Why it matters for platform teams
 
