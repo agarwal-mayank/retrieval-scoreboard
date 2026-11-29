@@ -25,7 +25,7 @@ Retrieval-augmented generation (RAG) answers questions from a library of documen
 
 - Small exams (30 and 60 questions; each v2 question is worth about 1.7 points of hit@5), and one run per method.
 - The faithfulness judge is the same model family as the answer writer; a 3-answer human spot-check agreed with it, but that's a small sample.
-- WixQA's answer-correctness (against its expert answers) wasn't measured; the WixQA answer results use a seeded sample of 100 of the 400 questions.
+- Answer correctness against WixQA's expert answers (bonus): 41% correct, 43% partly, 16% wrong, judged by Claude Sonnet. A blind 10-answer human spot-check found the judge stricter than a human (3 of 10 exact, all within one grade, judge stricter in 6 of 7), so 41% is the strict reading; correct plus partly is 84%. The WixQA answer results use a seeded sample of 100 of the 400 questions.
 - Local models aren't perfectly repeatable: a qwen re-run scored MRR 0.921 vs 0.938.
 
 ## What I'd do in production
