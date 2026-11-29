@@ -222,7 +222,7 @@ Claude Haiku answers from the top 5 retrieved articles, cites them, and must say
 | WixQA sample (100) | 0.960 | 73.1% | 64.5% | 7% |
 | **Unanswerable (10)** | – | – | – | **100%** |
 
-Every unanswerable question got "I don't know", and no answer cited an article outside its shortlist. US$0.16 for 200 questions. Details and caveats (Haiku judging Haiku; human spot-check pending): [docs/answer-results.md](docs/answer-results.md). Run: `uv run --env-file .env python scripts/run_answers.py`.
+Every unanswerable question got "I don't know", and no answer cited an article outside its shortlist. US$0.16 for 200 questions. The WixQA row is a seeded sample of 100 of the 400 questions. Future work: answer correctness against WixQA's expert-written answers. A small human spot-check (3 answers) agreed with the judge. Details and caveats (Haiku judging Haiku; small spot-check): [docs/answer-results.md](docs/answer-results.md). Run: `uv run --env-file .env python scripts/run_answers.py`.
 
 ## Roadmap
 
