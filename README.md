@@ -228,7 +228,9 @@ Claude Haiku answers from the top 5 retrieved articles, cites them, and must say
 | WixQA sample (100) | 0.960 | 73.1% | 64.5% | 7% |
 | **Unanswerable (10)** | – | – | – | **100%** |
 
-Every unanswerable question got "I don't know", and no answer cited an article outside its shortlist. US$0.16 for 200 questions. The WixQA row is a seeded sample of 100 of the 400 questions. Future work: answer correctness against WixQA's expert-written answers. A small human spot-check (3 answers) agreed with the judge. Details and caveats (Haiku judging Haiku; small spot-check): [docs/answer-results.md](docs/answer-results.md). Run: `uv run --env-file .env python scripts/run_answers.py`.
+Every unanswerable question got "I don't know", and no answer cited an article outside its shortlist. US$0.16 for 200 questions. The WixQA row is a seeded sample of 100 of the 400 questions. A small human spot-check (3 answers) agreed with the judge. Details and caveats (Haiku judging Haiku; small spot-check): [docs/answer-results.md](docs/answer-results.md). Run: `uv run --env-file .env python scripts/run_answers.py`.
+
+**Bonus: answer correctness on WixQA.** Faithful isn't the same as correct. Claude Sonnet compared the 93 WixQA answers with WixQA's expert-written answers: 41% correct, 43% partly (missing steps or details), 16% wrong (ExpertWritten 3% wrong, Simulated 23%). 12 of the 15 wrong answers didn't cite a correct article. In a blind 10-answer human spot-check, the judge and the human agreed exactly on 3 and were within one grade on all 10, and the judge was the stricter in 6 of the 7 disagreements, so read 41% as the strict reading (correct plus partly: 84%). US$0.20. Details: [docs/answer-results.md](docs/answer-results.md#bonus-answer-correctness-on-wixqa). Run: `uv run --env-file .env python scripts/run_correctness.py`.
 
 ## Roadmap
 
@@ -240,7 +242,7 @@ Every unanswerable question got "I don't know", and no answer cited an article o
 - [x] **Level 6: X-ray vision.** Tracing, p50/p95 latency per step and cost per 1,000 queries; the trace found a 2-second delay on every local call. [docs/latency-cost.md](docs/latency-cost.md)
 - [x] **Level 7: Ship it.** TL;DR, a one-page write-up and the v1.0.0 release
 
-**Future work:** merge the cross-category duplicate articles; answer correctness against WixQA's expert-written answers; a numpy index for faster vector search at scale.
+**Future work:** merge the cross-category duplicate articles; calibrate the correctness judge against human grades and test its strictness against more human graders; a numpy index for faster vector search at scale.
 
 ## Licence
 
