@@ -2,7 +2,15 @@
 
 Four retrieval methods compete to find the right IT help article. One scoreboard shows who wins, how fast, and at what cost.
 
-> Status: ✅ Level 4 shipped, plus a real-world round on WixQA (6,221 real articles). Reranking vector search's top 10 wins everywhere; Claude Haiku as the reranker lifts WixQA hit@1 from 31% to 57% for US$0.25. Without reranking, the best method depends on the data. Next: Level 5, answers with citations.
+> **TL;DR**
+> - **What:** a reproducible benchmark of RAG search: vector, keyword (BM25), hybrid, and LLM reranking, scored with hit@k, MRR, Recall@5 and nDCG@10 on two synthetic exams and the public WixQA benchmark (6,221 real help-centre articles, 400 real questions).
+> - **Winner:** reranking the shortlist with Claude Haiku, on every exam. On WixQA it lifts the right-answer-first rate from 31% to 57% (hit@5 up to 80%), for about $0.62–0.66 per 1,000 queries and ~1.5 s.
+> - **Surprise:** hybrid search lost to vector search on the clean synthetic data but won on real data. The best method depends on the data, so measure on data like yours.
+> - **Answers:** cited answers were 96–99% faithful to their sources, and all 10 unanswerable questions got "I don't know".
+> - **Observability:** per-step tracing found a 2-second delay on every local model call (a Windows `localhost` quirk), fixed in one line.
+> - Write-up: [docs/write-up.md](docs/write-up.md)
+
+**Contents:** [What it is](#what-it-is) · [Dataset](#dataset) · [How to run](#how-to-run) · [Results](#results) · [Real-world round](#real-world-round-wixqa) · [Answers](#answers-with-citations-level-5) · [Roadmap](#roadmap)
 
 ## What it is
 
@@ -17,9 +25,7 @@ A small, reproducible benchmark for retrieval-augmented generation (RAG) search.
 
 The arena: 200 synthetic IT help articles and two exams, v1 (30 questions) and v2 (60 fresh questions on randomly picked articles). Each question has one known right answer.
 
-The scores: **hit@5** (right article in the top 5), **hit@1** (right article first), **MRR** (rewards ranking it higher), and the field's standard **Recall@5** and **nDCG@10**. Level 5 adds **faithfulness**: whether each generated answer is actually supported by the articles it cites.
-
-**Headline so far:** reranking helped on every exam, synthetic and real. Hybrid hurt on the synthetic exams but beat vector search alone on real public data (WixQA). Full results below.
+The scores: **hit@5** (right article in the top 5), **hit@1** (right article first), **MRR** (rewards ranking it higher), and the field's standard **Recall@5** and **nDCG@10**. For generated answers: **faithfulness** (is each claim supported by the cited articles?) and **abstention** (does it say "I don't know" when it should?).
 
 ## Why
 
@@ -138,12 +144,12 @@ uv run --env-file .env python scripts/generate_articles.py
 
 ## Results
 
-_Two exams: v1 (30 questions) and v2 (60 fresh questions on randomly picked articles, frozen before any method ran). Strict marking: only the listed article counts. Every method was run once per exam with settings fixed in advance. Full latency and cost tracking arrives with Level 6._
+_Two exams: v1 (30 questions) and v2 (60 fresh questions on randomly picked articles, frozen before any method ran). Strict marking: only the listed article counts. Every method was run once per exam with settings fixed in advance. Latency and cost per query: [docs/latency-cost.md](docs/latency-cost.md)._
 
 | Method | v1 hit@5 | v1 hit@1 | v1 MRR | v2 hit@5 | v2 hit@1 | v2 MRR | Cost |
 |--------|------:|------:|----:|------:|------:|----:|-----:|
 | **Vector + rerank (Claude Haiku)** | **100.0%** | **93.3%** | **0.967** | **100.0%** | **91.7%** | **0.956** | US$0.04 for both exams, ~1.2s per question |
-| Vector + rerank (qwen2.5:7b, local) | 96.7% | 86.7% | 0.917 | 98.3% | 90.0% | 0.938 | $0, ~4s per question |
+| Vector + rerank (qwen2.5:7b, local) | 96.7% | 86.7% | 0.917 | 98.3% | 90.0% | 0.938 | $0, ~2s per question |
 | Vector (nomic-embed-text, local) | 100.0% | 80.0% | 0.874 | 98.3% | 83.3% | 0.892 | $0 |
 | Hybrid, weighted 70% vector / 30% BM25 | 93.3% | 70.0% | 0.786 | 91.7% | 78.3% | 0.847 | $0 |
 | Hybrid, equal weights | 93.3% | 70.0% | 0.776 | 91.7% | 76.7% | 0.835 | $0 |
@@ -152,7 +158,7 @@ _Two exams: v1 (30 questions) and v2 (60 fresh questions on randomly picked arti
 
 **Level 4 in one line: reranking helped, hybrid hurt.**
 
-- **Reranking** (a local LLM reads vector search's top 10 and re-orders them) is the only method to beat vector search alone: v2 hit@1 83.3% → 90.0%, with the biggest gains on paraphrase and messy questions. The cost: about 4 seconds per question, and one v1 near-twin question pushed out of the top 5. [docs/rerank-results.md](docs/rerank-results.md)
+- **Reranking** (a local LLM reads vector search's top 10 and re-orders them) is the only method to beat vector search alone: v2 hit@1 83.3% → 90.0%, with the biggest gains on paraphrase and messy questions. The cost: about 2 seconds per question (4 before the Level 6 fix), and one v1 near-twin question pushed out of the top 5. [docs/rerank-results.md](docs/rerank-results.md)
 - **Hybrid** (vector + BM25 merged with RRF) scored *below* vector search alone, even with vector weighted at 70% (a weighting chosen before running). When BM25 fails on real-user wording, its wrong guesses still get votes. "Hybrid always wins" didn't hold on this data. [docs/hybrid-results.md](docs/hybrid-results.md)
 - Exam v2 details and lenient marking: [docs/exam-v2-results.md](docs/exam-v2-results.md). The v1 results by type follow.
 
@@ -232,7 +238,9 @@ Every unanswerable question got "I don't know", and no answer cited an article o
 - [x] **Level 4: Boss fight.** Hybrid search (equal and weighted RRF) and reranking with a local LLM
 - [x] **Level 5: Answer and cite.** Cited answers with Claude Haiku, a citation check, a claim-level faithfulness judge, and an abstention test
 - [x] **Level 6: X-ray vision.** Tracing, p50/p95 latency per step and cost per 1,000 queries; the trace found a 2-second delay on every local call. [docs/latency-cost.md](docs/latency-cost.md)
-- [ ] **Level 7: Ship it.** Polish, write-up and final results
+- [x] **Level 7: Ship it.** TL;DR, a one-page write-up and the v1.0.0 release
+
+**Future work:** merge the cross-category duplicate articles; answer correctness against WixQA's expert-written answers; a numpy index for faster vector search at scale.
 
 ## Licence
 
