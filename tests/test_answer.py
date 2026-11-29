@@ -38,6 +38,7 @@ def test_a_cited_supported_answer():
     assert r["abstained"] is False and r["cited"] == ["KB0001"]
     assert r["cites_correct"] and r["all_valid"]
     assert (r["supported"], r["unsupported"]) == (1, 0)
+    assert r["judgement"] == "SUPPORTED: use the reset link"
     assert writer.input_tokens == 200
 
 

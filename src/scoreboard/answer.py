@@ -95,8 +95,9 @@ def answer_and_judge(writer, question, shortlist_articles, relevant):
     if not sources:
         record.update(supported=0, unsupported=None)  # nothing cited, nothing to check against
         return record
-    supported, unsupported = parse_judgement(writer.ask(JUDGE_PROMPT.format(answer=answer, articles=numbered(sources))))
-    record.update(supported=supported, unsupported=unsupported)
+    judgement = writer.ask(JUDGE_PROMPT.format(answer=answer, articles=numbered(sources)))
+    supported, unsupported = parse_judgement(judgement)
+    record.update(supported=supported, unsupported=unsupported, judgement=judgement)  # keep the claim-by-claim reply
     return record
 
 

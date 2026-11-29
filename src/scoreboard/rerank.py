@@ -58,7 +58,7 @@ def parse_order(reply, n):
 
 
 class OllamaReranker:
-    def __init__(self, model="qwen2.5:7b", host="http://localhost:11434", max_words=None):
+    def __init__(self, model="qwen2.5:7b", host="http://127.0.0.1:11434", max_words=None):  # see OllamaEmbedder
         self.model = model
         self.host = host
         self.max_words = max_words
