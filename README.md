@@ -212,6 +212,18 @@ The field's usual retrieval metrics (nDCG@10 is the headline of the BEIR and MTE
 
 Same story as hit@5 and MRR: reranking leads everywhere (Haiku first, local qwen second); without reranking, vector search leads on the synthetic exams and the 70/30 hybrid on real data. Full table and definitions: [docs/standard-metrics.md](docs/standard-metrics.md). To recompute from saved rankings: `uv run python scripts/rescore_results.py`.
 
+### Answers with citations (Level 5)
+
+Claude Haiku answers from the top 5 retrieved articles, cites them, and must say "I don't know" when they don't cover the question. A second Haiku call judges whether each claim is supported by the cited articles.
+
+| Set | Faithfulness | Fully supported | Cited a correct article | Said "I don't know" |
+|---|--:|--:|--:|--:|
+| Exam v2 (60) | 0.987 | 88.3% | 100% | 0% |
+| WixQA sample (100) | 0.960 | 73.1% | 64.5% | 7% |
+| **Unanswerable (10)** | – | – | – | **100%** |
+
+Every unanswerable question got "I don't know", and no answer cited an article outside its shortlist. US$0.16 for 200 questions. Details and caveats (Haiku judging Haiku; human spot-check pending): [docs/answer-results.md](docs/answer-results.md). Run: `uv run --env-file .env python scripts/run_answers.py`.
+
 ## Roadmap
 
 - [x] **Level 1: Build the library.** 200 synthetic articles, a 30-question test set, the hit@5 scorer and a random baseline
