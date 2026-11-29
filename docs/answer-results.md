@@ -73,12 +73,13 @@ Mayank graded 10 answers picked at random with seed 2026 (3 judged correct, 4 pa
 - **The judge was stricter than the human** in 6 of the 7 disagreements. Its reasons show why: it marks down any step in the reference that's missing, such as the account email locator (E026) or reassigning the domain back (S151). The human graded on whether the user would get helped. E040 is the one case where the human was stricter.
 - **Read 41% as the strict reading.** Correct plus partly is 84%. The human sample isn't ground truth (a non-expert, 10 answers), but it points the same way: the worry going in was a lenient judge, and here the bigger risk was a judge that marks against the reference too literally.
 - **S076 (missing DNS records) is faithful but wrong.** All 9 of its claims were supported by its cited articles, it cited a correct article, and it passed the earlier 3-answer faithfulness spot-check. But it explains how to add records in Wix, and misses the expert's key point: Wix doesn't keep old DNS records, so ask the previous host. The judge said wrong and Mayank said partly; neither called it correct.
+- **Mayank's view (an opinion, not a measured finding):** on purely technical support questions, an LLM judge tends to grade harsher than a human reader. Our 10-answer sample is consistent with that (the judge was stricter in 6 of 7 disagreements), but it is too small to prove it, and on S076 the judge's stricter grade was arguably the right one.
 
 ### Caveats
 
 - 10 spot-checked answers, graded by someone who isn't a Wix expert. Reference answers vary a lot in length, and a long reference has more steps to miss.
 - Sonnet is a different size, not a different model family, from the Haiku writer.
 - One run, on the same seeded 100 of the 400 WixQA questions.
-- Next step before trusting the numbers: calibrate the judge, for example by adding a few human-graded examples to its prompt, then check agreement on a fresh sample.
+- Next step before trusting the numbers: calibrate the judge, for example by adding a few human-graded examples to its prompt, then check agreement on a fresh sample. Also test judge strictness against more human graders.
 
 Run: `uv run --env-file .env python scripts/run_correctness.py`. Total actual model spend for the project: about US$0.91.

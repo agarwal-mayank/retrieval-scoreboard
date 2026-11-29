@@ -242,7 +242,7 @@ Every unanswerable question got "I don't know", and no answer cited an article o
 - [x] **Level 6: X-ray vision.** Tracing, p50/p95 latency per step and cost per 1,000 queries; the trace found a 2-second delay on every local call. [docs/latency-cost.md](docs/latency-cost.md)
 - [x] **Level 7: Ship it.** TL;DR, a one-page write-up and the v1.0.0 release
 
-**Future work:** merge the cross-category duplicate articles; calibrate the correctness judge against human grades; a numpy index for faster vector search at scale.
+**Future work:** merge the cross-category duplicate articles; calibrate the correctness judge against human grades and test its strictness against more human graders; a numpy index for faster vector search at scale.
 
 ## Licence
 
